@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d10">
+  <meta name="description" content="Guia Kanayama de comércio exterior: visão prática sobre importação, exportação, documentos, Incoterms, custos e conformidade.">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ url_for('static', filename='images/favicon-kanayama.png') }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Kanayama">
+  <meta property="og:title" content="Guia de Comércio Exterior | Kanayama">
+  <meta property="og:description" content="Guia Kanayama de comércio exterior: visão prática sobre importação, exportação, documentos, Incoterms, custos e conformidade.">
+  <meta property="og:url" content="https://www.kanayama.com.br/comercio-exterior/">
+  <meta property="og:image" content="https://www.kanayama.com.br/static/images/kanayama-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo Kanayama — Assessoria de Importação e Exportação">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guia de Comércio Exterior | Kanayama">
+  <meta name="twitter:description" content="Guia Kanayama de comércio exterior: visão prática sobre importação, exportação, documentos, Incoterms, custos e conformidade.">
+  <meta name="twitter:image" content="https://www.kanayama.com.br/static/images/kanayama-social-preview.png">
+  <title>Guia de Comércio Exterior | Kanayama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body class="trade-site">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="topo">
+    <nav class="nav-shell container" aria-label="Navegação principal">
+      <a class="brand brand-plaque" href="{{ url_for('home') }}#inicio">
+        <img class="brand-logo" src="{{ url_for('static', filename='images/logo-assessoria-header.png') }}" alt="Kanayama — Assessoria de Importação e Exportação">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-menu" id="main-menu">
+        <a href="{{ url_for('home') }}#inicio">Home</a>
+        <a href="{{ url_for('home') }}#historia">A História</a>
+        <a href="{{ url_for('home') }}#servicos">Serviços</a>
+        <a href="{{ url_for('comercio_exterior') }}" aria-current="page">Guia de Comércio Exterior</a>
+        <a href="{{ url_for('cotacoes') }}">Cotações</a>
+        <a class="button button-small button-red nav-cta" href="{{ url_for('home') }}#contato">Fale com a Kanayama <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="trade-page trade-experience">
+    <section class="trade-film-hero" aria-labelledby="trade-title">
+      <video class="trade-film" autoplay muted loop playsinline preload="metadata"
+        poster="{{ url_for('static', filename='images/cargo-terminal-poster.jpg') }}"
+        aria-hidden="true" tabindex="-1">
+        <source src="{{ url_for('static', filename='video/cargo-terminal-h264.mp4') }}" type="video/mp4">
+        <source src="{{ url_for('static', filename='video/cargo-terminal.webm') }}" type="video/webm">
+      </video>
+      <div class="trade-film-shade" aria-hidden="true"></div>
+      <div class="container trade-film-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> KANAYAMA · INTELIGÊNCIA EM COMÉRCIO EXTERIOR</p>
+        <h1 id="trade-title">O mundo em movimento.<br><span>Seu negócio no<br>rumo certo.</span></h1>
+        <p>Um guia direto para entender as decisões que conectam empresas, produtos e mercados além das fronteiras.</p>
+        <a class="trade-film-link" href="#trade-workspace">Explore os temas <span aria-hidden="true">↓</span></a>
+        <button class="trade-film-play" type="button" aria-label="Reproduzir vídeo do navio atracando" hidden><span aria-hidden="true">▶</span> Reproduzir vídeo</button>
+      </div>
+      <div class="trade-film-caption"><span>ROTAS GLOBAIS · DECISÕES LOCAIS</span><a href="https://commons.wikimedia.org/wiki/File:20201119-TFAA-LSC-0045-CLIP.webm" target="_blank" rel="noopener noreferrer">VÍDEO: USDA / LANCE CHEUNG · DOMÍNIO PÚBLICO ↗</a></div>
+    </section>
+
+    <section class="trade-workspace container" id="trade-workspace" aria-label="Guia de comércio exterior">
+      <div class="trade-tab-content">
+        <section class="trade-tab-panel is-active" id="painel-panorama" role="tabpanel" aria-labelledby="aba-panorama" tabindex="0">
+          <div class="trade-panel-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PANORAMA · 01</p>
+            <h2>Uma boa operação começa <span>antes do embarque.</span></h2>
+            <p class="muted-copy">Comércio exterior é uma sequência de decisões conectadas. Planejamento, informação confiável e coordenação ajudam sua empresa a antecipar exigências, prazos e custos.</p>
+          </div>
+          <div class="trade-image-banner">
+            <video class="trade-panel-video" data-trade-video poster="{{ url_for('static', filename='images/port-logistics-poster.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="{{ url_for('static', filename='video/port-logistics.mp4') }}" type="video/mp4">
+            </video>
+            <a class="trade-video-credit" href="https://commons.wikimedia.org/wiki/File:Container_reach_stacker,_Port_of_Rauma.webm" target="_blank" rel="noopener noreferrer">VÍDEO: WORK WITH SOUNDS · CC BY 3.0 ↗</a>
+            <div><span>DA ORIGEM AO DESTINO</span><strong>Uma jornada. Muitas decisões.</strong></div>
+          </div>
+          <div class="trade-milestones">
+            <article><span>01</span><h3>Planeje</h3><p>Produto, mercado, parceiro, prazo e viabilidade da operação.</p></article>
+            <article><span>02</span><h3>Valide</h3><p>Classificação fiscal, requisitos, licenças e tratamento administrativo.</p></article>
+            <article><span>03</span><h3>Negocie</h3><p>Preço, pagamento, responsabilidades e condições de entrega.</p></article>
+            <article><span>04</span><h3>Coordene</h3><p>Documentos, transporte, registros e acompanhamento da carga.</p></article>
+          </div>
+          <p class="trade-footnote">Cada operação depende da mercadoria, dos países, do modal e das regras vigentes. Este guia é informativo e não substitui análise específica.</p>
+        </section>
+
+        <section class="trade-tab-panel" id="painel-fluxos" role="tabpanel" aria-labelledby="aba-fluxos" tabindex="0" hidden>
+          <div class="trade-panel-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> IMPORTAÇÃO & EXPORTAÇÃO · 02</p>
+            <h2>Dois sentidos do comércio.<br><span>Um só cuidado: planejar.</span></h2>
+            <p class="muted-copy">O fluxo de entrada e o de saída têm requisitos próprios. Faça as perguntas certas antes de confirmar preço, prazo ou embarque.</p>
+          </div>
+          <div class="trade-route-photo">
+            <video class="trade-panel-video" data-trade-video poster="{{ url_for('static', filename='images/msc-berthing-poster.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="{{ url_for('static', filename='video/msc-berthing.mp4') }}" type="video/mp4">
+            </video>
+            <a class="trade-video-credit" href="https://commons.wikimedia.org/wiki/File:MSC_Paris_-_berthing_at_BCT_Gdynia,_Timelapse..webm" target="_blank" rel="noopener noreferrer">VÍDEO: PAST PHOTO · CC BY 3.0 ↗</a>
+            <span>LOGÍSTICA INTERNACIONAL · VISÃO DE PONTA A PONTA</span>
+          </div>
+          <div class="trade-direction-grid">
+            <article class="trade-direction-card">
+              <span class="trade-card-kicker">FLUXO DE ENTRADA</span><h3>Importação</h3>
+              <p>Antes de fechar a compra, confirme a possibilidade de importar e estime o custo total da mercadoria até seu destino.</p>
+              <ul><li>NCM e tratamento administrativo</li><li>Licenças, anuências e certificações</li><li>Tributos e despesas logísticas</li><li>Modal, seguro e prazo de liberação</li><li>Declaração adequada à operação</li></ul>
+            </article>
+            <article class="trade-direction-card trade-direction-card-featured">
+              <span class="trade-card-kicker">FLUXO DE SAÍDA</span><h3>Exportação</h3>
+              <p>Para vender ao exterior, considere as exigências do mercado de destino e a capacidade de cumprir a entrega negociada.</p>
+              <ul><li>Requisitos do comprador e do destino</li><li>Preço, câmbio e condição de pagamento</li><li>Embalagem e certificados aplicáveis</li><li>Transporte e responsabilidades acordadas</li><li>Declaração e comprovação da operação</li></ul>
+            </article>
+          </div>
+          <aside class="trade-callout"><span aria-hidden="true">↗</span><p><strong>Ponto de partida:</strong> defina quem será responsável por cada etapa e valide os requisitos antes de assumir compromissos comerciais.</p></aside>
+        </section>
+
+        <section class="trade-tab-panel" id="painel-documentos" role="tabpanel" aria-labelledby="aba-documentos" tabindex="0" hidden>
+          <div class="trade-panel-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> DOCUMENTAÇÃO · 03</p>
+            <h2>Documentos alinhados.<br><span>Operação mais fluida.</span></h2>
+            <p class="muted-copy">Diferenças em descrições, quantidades, valores ou partes envolvidas podem gerar exigências e atrasos. A lista definitiva varia por mercadoria e operação.</p>
+          </div>
+          <div class="trade-document-layout">
+            <div class="trade-document-list">
+              <article><span>01</span><div><h3>Fatura comercial</h3><p>Registra as condições comerciais e os dados da venda internacional.</p></div></article>
+              <article><span>02</span><div><h3>Packing list</h3><p>Detalha volumes, conteúdo, pesos e dimensões da carga.</p></div></article>
+              <article><span>03</span><div><h3>Documento de transporte</h3><p>Conhecimento marítimo, aéreo ou rodoviário conforme o modal.</p></div></article>
+              <article><span>04</span><div><h3>Certificados e licenças</h3><p>Podem ser exigidos pela natureza do produto, origem ou destino.</p></div></article>
+              <article><span>05</span><div><h3>Declarações e documentos fiscais</h3><p>Registros oficiais e documentos nacionais pertinentes ao caso.</p></div></article>
+            </div>
+            <figure class="trade-document-photo">
+              <video class="trade-panel-video" data-trade-video poster="{{ url_for('static', filename='images/nasa-cargo-poster.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+                <source data-src="{{ url_for('static', filename='video/nasa-cargo.mp4') }}" type="video/mp4">
+              </video>
+              <a class="trade-video-credit" href="https://commons.wikimedia.org/wiki/File:The_Webb_Telescope_Journey_to_Space_Part_2-_Loading_and_Departing.webm" target="_blank" rel="noopener noreferrer">VÍDEO: NASA · DOMÍNIO PÚBLICO ↗</a>
+              <figcaption>Confira os dados entre documentos antes do embarque e do registro.</figcaption>
+            </figure>
+          </div>
+          <p class="trade-footnote">Exemplos comuns, não uma lista universal. Confirme documentos exigidos para seu produto, modal, país e regime.</p>
+        </section>
+
+        <section class="trade-tab-panel" id="painel-incoterms" role="tabpanel" aria-labelledby="aba-incoterms" tabindex="0" hidden>
+          <div class="trade-panel-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> INCOTERMS® · 04</p>
+            <h2>Quem entrega, quem paga,<br><span>onde o risco muda de mãos.</span></h2>
+            <p class="muted-copy">As regras Incoterms® ajudam vendedor e comprador a definir obrigações de entrega, custos e transferência de riscos. O local nomeado e a versão precisam estar claros no contrato.</p>
+          </div>
+          <div class="trade-image-banner trade-image-banner-compact">
+            <video class="trade-panel-video" data-trade-video poster="{{ url_for('static', filename='images/port-passage-poster.jpg') }}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+              <source data-src="{{ url_for('static', filename='video/port-passage.mp4') }}" type="video/mp4">
+            </video>
+            <a class="trade-video-credit" href="https://commons.wikimedia.org/wiki/File:The_water_passage_between_Port_Fouad_and_port_said.webm" target="_blank" rel="noopener noreferrer">VÍDEO: MINAMORCOSE · CC0 ↗</a>
+            <div><span>ENTREGA · CUSTOS · RISCOS</span><strong>Combine as regras antes de embarcar.</strong></div>
+          </div>
+          <div class="incoterm-category">
+            <div class="incoterm-category-heading">
+              <span>01</span>
+              <div><h3>Regras para qualquer modalidade</h3><p>Multimodais: podem ser usadas no transporte rodoviário, ferroviário, aéreo, aquaviário ou combinado.</p></div>
+            </div>
+            <div class="incoterm-grid">
+            <article class="incoterm-card"><span>EXW</span><h3>Ex Works / Na Origem</h3><p>O vendedor disponibiliza a mercadoria no local nomeado, sem obrigação de carregá-la no veículo de coleta. A partir dessa disponibilização, custos e riscos passam ao comprador.</p><small>MULTIMODAL</small></article>
+            <article class="incoterm-card"><span>FCA</span><h3>Free Carrier / Livre no Transportador</h3><p>O vendedor entrega a mercadoria desembaraçada para exportação ao transportador indicado pelo comprador no local nomeado.</p><small>MULTIMODAL</small></article>
+            <article class="incoterm-card"><span>CPT</span><h3>Carriage Paid To / Transporte Pago Até</h3><p>O vendedor paga o frete até o destino nomeado, mas o risco passa ao comprador quando a carga é entregue ao primeiro transportador.</p><small>MULTIMODAL</small></article>
+            <article class="incoterm-card"><span>CIP</span><h3>Carriage and Insurance Paid To / Transporte e Seguro Pagos Até</h3><p>Semelhante ao CPT, mas o vendedor também contrata e paga cobertura ampla de seguro para a carga, conforme as Institute Cargo Clauses (A) ou equivalente na regra Incoterms® 2020.</p><small>MULTIMODAL</small></article>
+            <article class="incoterm-card"><span>DAP</span><h3>Delivered at Place / Entregue no Local</h3><p>O vendedor entrega a mercadoria no veículo, pronta para descarga, no destino nomeado. Os custos de importação não estão inclusos.</p><small>MULTIMODAL</small></article>
+            <article class="incoterm-card"><span>DPU</span><h3>Delivered at Place Unloaded / Entregue no Local Descarregado</h3><p>O vendedor entrega a mercadoria e assume os riscos e custos do descarregamento no local de destino nomeado. Substituiu o antigo DAT.</p><small>MULTIMODAL</small></article>
+            <article class="incoterm-card"><span>DDP</span><h3>Delivered Duty Paid / Entregue com Direitos Pagos</h3><p>O vendedor assume a máxima responsabilidade: entrega no destino nomeado, desembaraça a importação e paga os impostos.</p><small>MULTIMODAL</small></article>
+            </div>
+          </div>
+          <div class="incoterm-category">
+            <div class="incoterm-category-heading">
+              <span>02</span>
+              <div><h3>Regras exclusivas para transporte aquaviário</h3><p>Aplicáveis somente ao transporte marítimo e por vias navegáveis interiores; use-as quando a entrega ocorrer junto ao navio ou porto conforme a regra.</p></div>
+            </div>
+            <div class="incoterm-grid">
+              <article class="incoterm-card"><span>FAS</span><h3>Free Alongside Ship / Livre ao Lado do Navio</h3><p>O vendedor entrega a mercadoria ao lado do navio no porto de embarque nomeado. A partir dali, custos e riscos passam ao comprador.</p><small>AQUAVIÁRIO</small></article>
+              <article class="incoterm-card"><span>FOB</span><h3>Free on Board / Livre a Bordo</h3><p>O vendedor entrega a mercadoria a bordo do navio indicado pelo comprador no porto de embarque nomeado; ali ocorre a transferência de riscos.</p><small>AQUAVIÁRIO</small></article>
+              <article class="incoterm-card"><span>CFR</span><h3>Cost and Freight / Custo e Frete</h3><p>O vendedor paga o transporte até o porto de destino, mas o risco passa ao comprador quando a mercadoria é embarcada no navio no porto de origem.</p><small>AQUAVIÁRIO</small></article>
+              <article class="incoterm-card"><span>CIF</span><h3>Cost, Insurance and Freight / Custo, Seguro e Frete</h3><p>Semelhante ao CFR, com a obrigação adicional de o vendedor contratar seguro mínimo para o transporte até o porto de destino nomeado.</p><small>AQUAVIÁRIO</small></article>
+            </div>
+          </div>
+          <div class="incoterm-groups" aria-label="Resumo das regras por grupo">
+            <h3>Resumo por grupos <span>E · F · C · D</span></h3>
+            <div class="incoterm-group-grid">
+              <article><span>E</span><h4>Partida</h4><p>EXW: disponibilização da mercadoria na origem.</p></article>
+              <article><span>F</span><h4>Transporte principal não pago</h4><p>FCA, FAS e FOB: entrega ao transportador ou no ponto de embarque previsto pela regra.</p></article>
+              <article><span>C</span><h4>Transporte principal pago</h4><p>CPT, CIP, CFR e CIF: o vendedor paga o transporte principal, mas o risco é transferido na origem conforme a regra.</p></article>
+              <article><span>D</span><h4>Chegada</h4><p>DAP, DPU e DDP: entrega no destino; variam descarga e responsabilidades de importação.</p></article>
+            </div>
+          </div>
+          <aside class="trade-callout"><span aria-hidden="true">i</span><p>Incoterms não definem, por si só, transferência de propriedade, forma de pagamento ou todos os termos contratuais. Confirme a versão vigente e a regra adequada ao modal.</p></aside>
+          <div class="incoterm-sources">
+            <span>CONSULTE FONTES E ORIENTAÇÕES</span>
+            <a href="https://www.gov.br/siscomex/pt-br/servicos/aprendendo-a-exportar/7-negociacao-com-o-importador/incoterms" target="_blank" rel="noopener noreferrer">Portal Único Siscomex <span aria-hidden="true">↗</span></a>
+            <a href="https://www.maersk.com/pt-br/transportation-services/incoterms" target="_blank" rel="noopener noreferrer">Maersk · Incoterms e transporte aquaviário <span aria-hidden="true">↗</span></a>
+            <a href="https://www.trade.gov/know-your-incoterms" target="_blank" rel="noopener noreferrer">Trade.gov · Know Your Incoterms <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+
+        <section class="trade-tab-panel" id="painel-custos" role="tabpanel" aria-labelledby="aba-custos" tabindex="0" hidden>
+          <div class="trade-panel-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> CUSTOS & PRAZOS · 05</p>
+            <h2>O preço da mercadoria<br><span>é só uma parte da conta.</span></h2>
+            <p class="muted-copy">Para decidir com segurança, estime o custo total da operação, o capital necessário durante o ciclo e os cenários de câmbio e prazo.</p>
+          </div>
+          <div class="trade-cost-layout">
+            <div class="trade-cost-list">
+              <div><span>01</span><p>Mercadoria, embalagem e adequações</p></div>
+              <div><span>02</span><p>Frete internacional e seguro</p></div>
+              <div><span>03</span><p>Tributos, taxas e despesas aduaneiras</p></div>
+              <div><span>04</span><p>Armazenagem, movimentação e transporte interno</p></div>
+              <div><span>05</span><p>Custos financeiros, cambiais e de prazo</p></div>
+            </div>
+            <aside class="trade-cost-aside"><span>CHECKPOINT</span><h3>Antes de fechar o pedido</h3><p>Compare cenários, valide a base dos valores e identifique quem assume cada custo ao longo da rota.</p><a href="{{ url_for('home') }}#contato">Converse com a Kanayama <b aria-hidden="true">↗</b></a></aside>
+          </div>
+          <p class="trade-footnote">Tributos, bases de cálculo, benefícios e despesas variam por produto, estado, operação e legislação vigente. Valide o cenário antes de assumir compromissos.</p>
+        </section>
+
+        <section class="trade-tab-panel" id="painel-controles" role="tabpanel" aria-labelledby="aba-controles" tabindex="0" hidden>
+          <div class="trade-panel-heading">
+            <p class="eyebrow"><span class="eyebrow-line"></span> RISCOS & CONFORMIDADE · 06</p>
+            <h2>Quatro pontos para conferir<br><span>antes de dar o próximo passo.</span></h2>
+            <p class="muted-copy">Uma checagem antecipada ajuda a identificar exigências, inconsistências e riscos que podem afetar custo, prazo ou liberação.</p>
+          </div>
+          <div class="trade-control-grid">
+            <article><span>01 / PRODUTO</span><h3>NCM e requisitos</h3><p>Confirme a classificação e consulte restrições, anuências, padrões e certificações.</p></article>
+            <article><span>02 / CONTRATO</span><h3>Condições comerciais</h3><p>Alinhe Incoterm, local, moeda, pagamento, prazos e responsabilidades.</p></article>
+            <article><span>03 / DOCUMENTOS</span><h3>Dados consistentes</h3><p>Compare nomes, quantidades, valores, pesos, descrições e referências.</p></article>
+            <article><span>04 / ROTA</span><h3>Parceiros e contingência</h3><p>Avalie contraparte, seguro, trânsito, exigências e alternativas logísticas.</p></article>
+          </div>
+          <div class="trade-official">
+            <div><span class="eyebrow"><span class="eyebrow-line"></span> FONTES OFICIAIS</span><h3>Regras mudam. Consulte as fontes certas.</h3><p>Valide informações com os órgãos competentes e os profissionais responsáveis pela sua operação.</p></div>
+            <div class="trade-source-links">
+              <a href="https://www.gov.br/siscomex/pt-br" target="_blank" rel="noopener noreferrer">Portal Siscomex <span aria-hidden="true">↗</span></a>
+              <a href="https://www.gov.br/receitafederal/pt-br" target="_blank" rel="noopener noreferrer">Receita Federal <span aria-hidden="true">↗</span></a>
+              <a href="https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior" target="_blank" rel="noopener noreferrer">Comércio Exterior — MDIC <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <a href="{{ url_for('cotacoes') }}">Consulte cotações oficiais de moedas <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+
+      <div class="trade-tab-rail">
+        <span class="trade-rail-label">EXPLORE<br>O GUIA</span>
+        <div class="trade-tab-list" role="tablist" aria-label="Temas do guia" aria-orientation="vertical">
+          <button id="aba-panorama" class="trade-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="painel-panorama" tabindex="0" data-tab="painel-panorama" data-tab-key="panorama"><span>01</span><b>Panorama</b></button>
+          <button id="aba-fluxos" class="trade-tab" type="button" role="tab" aria-selected="false" aria-controls="painel-fluxos" tabindex="-1" data-tab="painel-fluxos" data-tab-key="fluxos"><span>02</span><b>Importar<br>& Exportar</b></button>
+          <button id="aba-documentos" class="trade-tab" type="button" role="tab" aria-selected="false" aria-controls="painel-documentos" tabindex="-1" data-tab="painel-documentos" data-tab-key="documentos"><span>03</span><b>Documentos</b></button>
+          <button id="aba-incoterms" class="trade-tab" type="button" role="tab" aria-selected="false" aria-controls="painel-incoterms" tabindex="-1" data-tab="painel-incoterms" data-tab-key="incoterms"><span>04</span><b>Incoterms</b></button>
+          <button id="aba-custos" class="trade-tab" type="button" role="tab" aria-selected="false" aria-controls="painel-custos" tabindex="-1" data-tab="painel-custos" data-tab-key="custos"><span>05</span><b>Custos</b></button>
+          <button id="aba-controles" class="trade-tab" type="button" role="tab" aria-selected="false" aria-controls="painel-controles" tabindex="-1" data-tab="painel-controles" data-tab-key="controles"><span>06</span><b>Conformidade</b></button>
+        </div>
+        <a class="trade-rail-contact" href="{{ url_for('home') }}#contato">Precisa de apoio? <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="trade-closing">
+      <div class="container trade-closing-inner">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> SUA PRÓXIMA ROTA COMEÇA COM UMA CONVERSA</p><h2>Vamos conectar sua empresa <span>ao próximo mercado.</span></h2></div>
+        <a class="button button-red" href="{{ url_for('home') }}#contato">Fale com a Kanayama <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand-block">
+        <a class="brand brand-plaque footer-brand" href="{{ url_for('home') }}#inicio">
+          <img class="brand-logo" src="{{ url_for('static', filename='images/logo-assessoria.png') }}" alt="Kanayama — Assessoria de Importação e Exportação">
+        </a>
+        <p class="footer-tagline">Inteligência e estratégia para conectar mercados.</p>
+      </div>
+      <div class="footer-company"><span>INFORMAÇÕES DA EMPRESA</span><p>Kanayama Serviços Administrativos Ltda</p><p>CNPJ · Situação cadastral: Ativa</p><p>Fundada em 1995</p></div>
+      <a class="back-top" href="#topo">VOLTAR AO TOPO <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Kanayama Serviços Administrativos Ltda.</span><span>Franca/SP — Brasil</span><span>Feito para atravessar fronteiras <b>↗</b></span></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "include": [
+    "/api/cambio",
+    "/api/cambio/"
+  ],
+  "exclude": []
+}
