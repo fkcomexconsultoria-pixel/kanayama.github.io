@@ -6,7 +6,10 @@ import {
   isFinalPtaxAvailableByBrazilDate,
   isValidPtaxSnapshot,
   PTAX_CACHE_KEY,
+  shouldReplacePtaxSnapshot,
 } from "../functions/_shared/ptax.mjs";
+
+export { shouldReplacePtaxSnapshot };
 
 const CLOUDFLARE_KV_API = "https://api.cloudflare.com/client/v4/accounts";
 
@@ -20,12 +23,6 @@ function requiredEnvironmentValue(env, name) {
 
 function closingDate(snapshot) {
   return snapshot.quotes[0].timestamp.slice(0, 10);
-}
-
-export function shouldReplacePtaxSnapshot(currentSnapshot, nextSnapshot, now = new Date()) {
-  if (!isFinalPtaxAvailableByBrazilDate(nextSnapshot, now)) return false;
-  if (!isFinalPtaxAvailableByBrazilDate(currentSnapshot, now)) return true;
-  return closingDate(nextSnapshot) > closingDate(currentSnapshot);
 }
 
 export async function updatePtaxCache({
