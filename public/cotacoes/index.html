@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d10">
+  <meta name="description" content="Acompanhe até cinco cotações oficiais PTAX e entenda os câmbios comercial, turismo, à vista, futuro e paralelo.">
+  <link rel="icon" type="image/png" sizes="64x64" href="../static/images/favicon-kanayama.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../static/images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Kanayama">
+  <meta property="og:title" content="Cotações e câmbio para importação | Kanayama">
+  <meta property="og:description" content="Acompanhe até cinco cotações oficiais PTAX e entenda os câmbios comercial, turismo, à vista, futuro e paralelo.">
+  <meta property="og:url" content="https://www.kanayama.com.br/cotacoes/">
+  <meta property="og:image" content="https://www.kanayama.com.br/static/images/kanayama-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logotipo Kanayama — Assessoria de Importação e Exportação">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cotações e câmbio para importação | Kanayama">
+  <meta name="twitter:description" content="Acompanhe até cinco cotações oficiais PTAX e entenda os câmbios comercial, turismo, à vista, futuro e paralelo.">
+  <meta name="twitter:image" content="https://www.kanayama.com.br/static/images/kanayama-social-preview.png">
+  <title>Cotações e câmbio para importação | Kanayama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <script src="../static/js/main.js" defer></script>
+</head>
+<body class="trade-site">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="topo">
+    <nav class="nav-shell container" aria-label="Navegação principal">
+      <a class="brand brand-plaque" href="../index.html#inicio">
+        <img class="brand-logo" src="../static/images/logo-assessoria-header.png" alt="Kanayama — Assessoria de Importação e Exportação">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Abrir menu">
+        <span></span><span></span>
+      </button>
+      <div class="nav-menu" id="main-menu">
+        <a href="../index.html#inicio">Home</a>
+        <a href="../index.html#servicos">Serviços</a>
+        <a href="../comercio-exterior/">Guia de Comércio Exterior</a>
+        <a href="./" aria-current="page">Cotações</a>
+        <a class="button button-small button-red nav-cta" href="../index.html#contato">Fale com a Kanayama <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="trade-page trade-experience">
+    <section class="fx-hero">
+      <div class="container fx-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span> CÂMBIO GLOBAL · REFERÊNCIA OFICIAL</p>
+        <h1>Moedas em movimento.<br><span>Decisões com contexto.</span></h1>
+        <p>Cotações de venda PTAX do Banco Central para cinco moedas relevantes no comércio internacional. O real não é listado como moeda acompanhada; aparece apenas como unidade de referência dos valores.</p>
+        <div class="fx-source-line"><span class="fx-live-dot" aria-hidden="true"></span><span id="fx-status" role="status" aria-live="polite">Consultando o último boletim do Banco Central…</span><button id="fx-refresh" type="button">Atualizar agora <span aria-hidden="true">↻</span></button></div>
+      </div>
+    </section>
+
+    <section class="container fx-main">
+      <div class="fx-table-heading">
+        <div class="fx-table-title"><span class="eyebrow-line" aria-hidden="true"></span><h2>Último boletim <span>PTAX</span></h2></div>
+        <p>Valores de referência por uma unidade da moeda estrangeira. As taxas do Banco Central são publicadas em boletins durante o dia útil; não são um feed de mercado em tempo real.</p>
+      </div>
+      <div class="fx-rate-grid" id="fx-rates" aria-live="polite" aria-busy="true">
+        <div class="fx-loading">Buscando cotações oficiais…</div>
+      </div>
+      <div class="fx-update-note">
+        <span aria-hidden="true">i</span>
+        <p>As cotações são atualizadas automaticamente após a divulgação da PTAX de fechamento em dias úteis. Se o boletim ainda não estiver disponível, o sistema tenta novamente; em fins de semana e feriados, permanece a última taxa publicada.</p>
+      </div>
+    </section>
+
+    <section class="container fx-import-choice" aria-labelledby="fx-import-heading">
+      <div class="fx-choice-marker"><span>SELECIONADO</span><strong>PTAX<br>VENDA</strong><small>Referência oficial</small></div>
+      <div class="fx-choice-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PARA A IMPORTAÇÃO BRASILEIRA</p>
+        <h2 id="fx-import-heading">Qual câmbio considerar <span>na importação?</span></h2>
+        <p>Para a conversão aduaneira, a referência é a taxa oficial de venda aplicável à moeda e à data da declaração — comumente consultada pela PTAX/Siscomex. Confirme no sistema a taxa efetivamente indicada para sua operação.</p>
+        <p>Já o pagamento ao fornecedor é feito pela taxa comercial negociada com a instituição autorizada, acrescida dos custos e spreads contratados. São usos diferentes: a taxa aduaneira não é necessariamente o valor que sua empresa pagará para comprar a moeda.</p>
+        <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener noreferrer">Fonte: Banco Central — cotações e PTAX <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="fx-types-section">
+      <div class="container">
+        <div class="fx-table-heading">
+          <div><p class="eyebrow"><span class="eyebrow-line"></span> ENTENDA AS DIFERENÇAS</p><h2>“Câmbio” pode significar <span>coisas diferentes.</span></h2></div>
+          <p>O nome indica o mercado, o prazo e o objetivo da operação. Não compare cotações sem verificar o que está incluído.</p>
+        </div>
+        <div class="fx-types-grid">
+          <article class="fx-type-card fx-type-featured"><span>01 · REFERÊNCIA OFICIAL</span><h3>PTAX</h3><p>Taxa calculada e divulgada pelo Banco Central a partir de consultas a instituições. É referência oficial, não uma oferta obrigatória de compra ou venda ao cliente.</p><small>USO: REFERÊNCIA CAMBIAL E CONVERSÕES CONFORME A REGRA APLICÁVEL</small></article>
+          <article class="fx-type-card"><span>02 · NEGOCIAÇÃO FINANCEIRA</span><h3>Comercial</h3><p>Taxa negociada em operações financeiras e comerciais. O valor efetivo varia com instituição, horário, volume, spread e contrato.</p><small>USO: PAGAMENTO INTERNACIONAL, SUJEITO À CONTRATAÇÃO</small></article>
+          <article class="fx-type-card"><span>03 · VAREJO / VIAGEM</span><h3>Turismo</h3><p>Câmbio de varejo para dinheiro em espécie ou produtos de viagem, geralmente com custos e spread próprios.</p><small>USO: VIAGENS; NÃO É A REFERÊNCIA ADUANEIRA DE IMPORTAÇÃO</small></article>
+          <article class="fx-type-card"><span>04 · LIQUIDAÇÃO PRÓXIMA</span><h3>À vista (spot)</h3><p>Negociação para liquidação em prazo curto conforme as convenções do par e do mercado. “À vista” não significa necessariamente liquidação instantânea.</p><small>USO: OPERAÇÃO PRONTA NO MERCADO CAMBIAL</small></article>
+          <article class="fx-type-card"><span>05 · DATA FUTURA</span><h3>Futuro / a termo</h3><p>Preço contratado para uma data futura, usado para planejar ou proteger uma exposição cambial. O valor incorpora prazo e condições do contrato.</p><small>USO: HEDGE E PLANEJAMENTO DE EXPOSIÇÃO CAMBIAL</small></article>
+          <article class="fx-type-card fx-type-muted"><span>06 · FORA DO MERCADO AUTORIZADO</span><h3>Paralelo</h3><p>Cotação informal, sem transparência ou proteção equivalente às operações autorizadas. Não é parâmetro para pagamento ou declaração de importação.</p><small>USO: NÃO UTILIZAR EM OPERAÇÕES FORMAIS</small></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container fx-disclaimer">
+      <p>Conteúdo informativo, não constitui recomendação financeira ou cambial. Regras de conversão aduaneira dependem da moeda, da declaração e da legislação vigente; valide a taxa aplicável no Siscomex e com os profissionais responsáveis pela operação.</p>
+      <a href="../comercio-exterior/">Voltar ao guia de comércio exterior <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand-block">
+        <a class="brand brand-plaque footer-brand" href="../index.html#inicio">
+          <img class="brand-logo" src="../static/images/logo-assessoria.png" alt="Kanayama — Assessoria de Importação e Exportação">
+        </a>
+        <p class="footer-tagline">Inteligência e estratégia para conectar mercados.</p>
+      </div>
+      <div class="footer-company"><span>INFORMAÇÕES DA EMPRESA</span><p>Kanayama Serviços Administrativos Ltda</p><p>CNPJ · Situação cadastral: Ativa</p><p>Fundada em 1995</p></div>
+      <a class="back-top" href="#topo">VOLTAR AO TOPO <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> Kanayama Serviços Administrativos Ltda.</span><span>Franca/SP — Brasil</span><span>Feito para atravessar fronteiras <b>↗</b></span></div>
+  </footer>
+</body>
+</html>
