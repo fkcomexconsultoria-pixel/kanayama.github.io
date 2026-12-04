@@ -1,0 +1,10 @@
+name = "kanayama-ptax-updater"
+main = "workers/ptax-updater.mjs"
+compatibility_date = "2026-11-14"
+
+[[kv_namespaces]]
+binding = "PTAX_RATES"
+id = "9ea53e1f90b74a27b775e888810e17c0"
+
+[triggers]
+crons = []

@@ -1,0 +1,7 @@
+name = "kanayamasa"
+pages_build_output_dir = "./public"
+compatibility_date = "2026-11-14"
+
+[[kv_namespaces]]
+binding = "PTAX_RATES"
+id = "9ea53e1f90b74a27b775e888810e17c0"
