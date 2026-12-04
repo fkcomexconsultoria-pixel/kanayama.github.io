@@ -1,0 +1,8 @@
+.venv/
+.wrangler/
+node_modules/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+kanayama-pages-demo.zip
