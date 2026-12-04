@@ -4,6 +4,7 @@ import {
   isFinalPtaxForBrazilDate,
   isValidPtaxSnapshot,
   PTAX_CACHE_KEY,
+  shouldReplacePtaxSnapshot,
 } from "../_shared/ptax.mjs";
 
 export async function onRequestGet(context) {
@@ -35,6 +36,17 @@ export async function onRequestGet(context) {
     if (!isValidPtaxSnapshot(snapshot) || !isFinalPtaxAvailableByBrazilDate(snapshot, now)) {
       throw new Error("O Banco Central não retornou uma PTAX de fechamento válida.");
     }
+
+    if (!shouldReplacePtaxSnapshot(cachedSnapshot, snapshot, now)) {
+      const cachedClosingDate = cachedSnapshot.quotes[0].timestamp.slice(0, 10);
+      const fetchedClosingDate = snapshot.quotes[0].timestamp.slice(0, 10);
+      console.info("Keeping the cached PTAX snapshot because the fetched closing date is not newer.", {
+        cached_closing_date: cachedClosingDate,
+        fetched_closing_date: fetchedClosingDate,
+      });
+      return jsonResponse(cachedSnapshot, 200);
+    }
+
     console.info("Retrieved the latest official PTAX closing file.", {
       retrieved_at: snapshot.retrieved_at,
       closing_date: snapshot.quotes[0].timestamp.slice(0, 10),
