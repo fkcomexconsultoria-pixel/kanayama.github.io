@@ -4,9 +4,9 @@ O deploy usa três componentes:
 
 - **Cloudflare Pages** publica as páginas e executa `GET /api/cambio`.
 - **Workers KV** guarda a última PTAX de fechamento publicada.
-- **Cloudflare Worker com Cron Triggers** consulta as séries diárias oficiais do SGS/PTAX do Banco Central após o fechamento, salva o resultado no KV e tenta novamente mais tarde se o boletim ainda não estiver disponível.
+- **GitHub Actions** consulta as séries diárias oficiais do SGS/PTAX do Banco Central e salva o resultado no KV.
 
-O sistema aceita a PTAX de fechamento do próprio dia assim que o Banco Central a publica. Em fins de semana, feriados ou indisponibilidade da fonte, mostra a última cotação disponível, com a data real do boletim. Os horários do Cron são tentativas; o Cloudflare não garante execução no minuto exato.
+O sistema aceita a PTAX de fechamento do próprio dia assim que o Banco Central a publica. Em fins de semana, feriados ou indisponibilidade da fonte, mostra a última cotação disponível, com a data real do boletim. O GitHub pode atrasar ou não executar eventos agendados; monitore as execuções para detectar falhas.
 
 ## Publicar
 
@@ -34,7 +34,7 @@ O workflow `.github/workflows/deploy-pages.yml` roda os testes e publica Pages e
 
 ## Agendamento e atualização
 
-O workflow `.github/workflows/update-ptax.yml` executa em um runner do GitHub, fora da rede do Cloudflare, nos dias úteis às **13h30, 14h30 e 15h30 no horário de Brasília** (16h30, 17h30 e 18h30 UTC). Ele consulta as séries SGS oficiais de compra e venda e grava no KV a última data comum às cinco moedas, sem substituir um snapshot por uma data mais antiga. As séries são consultadas sequencialmente, com timeout; o workflow também pode ser acionado manualmente.
+O workflow `.github/workflows/update-ptax.yml` executa em um runner do GitHub, fora da rede do Cloudflare, de segunda a sexta às **7h17, 10h17, 13h17, 13h30, 14h30, 15h30, 16h17, 17h17, 18h17, 19h17 e 20h17**, no horário de Brasília. As tentativas da manhã recuperam eventuais fechamentos anteriores; as demais procuram o fechamento mais recente. Cada execução tenta novamente até três vezes se ocorrer erro. Ele consulta as séries SGS oficiais de compra e venda e grava no KV a última data comum às cinco moedas, sem substituir um snapshot por uma data mais antiga. Em caso de HTTP 304 inesperado, consulta a mesma série pelo período dos últimos 30 dias. O workflow também pode ser acionado manualmente.
 
 O Banco Central retorna HTTP 403 às chamadas originadas nos Workers/Pages do Cloudflare, então os crons do Worker foram removidos; a atualização programada é responsabilidade do workflow GitHub. Ele precisa estar na branch padrão de um repositório conectado e requer os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`. O token precisa de permissão de edição para **Workers KV Storage** na conta que contém o namespace `9ea53e1f90b74a27b775e888810e17c0`. Sem conectar e habilitar esse workflow, a atualização diária ainda não estará ativa.
 
@@ -45,7 +45,7 @@ O endpoint `/api/cambio` serve o último snapshot válido no KV e, se estiver de
 - Abra `https://www.kanayama.com.br/cotacoes/` e confira a página.
 - Abra `https://www.kanayama.com.br/api/cambio`; a resposta deve conter `source`, `retrieved_at` e cinco moedas.
 - Confira a data e o tipo de boletim exibidos para cada moeda.
-- No painel do Worker, consulte **Observability > Logs** após os horários agendados para confirmar salvamento ou ver se o Banco Central ainda não publicou o fechamento.
+- Em **GitHub Actions > Update official PTAX in Cloudflare KV**, confira os horários, as falhas e a data registrada; uma execução bem-sucedida pode manter uma cotação anterior se o Banco Central ainda não publicou as cinco séries.
 
 `public/_routes.json` limita a execução de Pages Functions a `/api/cambio`; páginas e recursos estáticos continuam sendo servidos diretamente.
 
