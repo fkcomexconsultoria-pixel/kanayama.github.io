@@ -33,7 +33,7 @@ jobs:
           node-version: "22"
 
       - name: Test PTAX updater
-        run: node --test functions/_shared/ptax.test.mjs functions/api/cambio.test.mjs scripts/update-ptax.test.mjs
+        run: node --test functions/_shared/ptax.test.mjs functions/api/cambio.test.mjs scripts/update-ptax.test.mjs workers/ptax-updater.test.mjs
 
       - name: Fetch official PTAX and update KV
         run: |
