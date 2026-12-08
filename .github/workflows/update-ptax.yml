@@ -2,6 +2,7 @@ name: Update official PTAX in Cloudflare KV
 
 on:
   schedule:
+    - cron: "17 10,13,16,19,20,21,22,23 * * 1-5"
     - cron: "30 16 * * 1-5"
     - cron: "30 17 * * 1-5"
     - cron: "30 18 * * 1-5"
@@ -35,4 +36,15 @@ jobs:
         run: node --test functions/_shared/ptax.test.mjs functions/api/cambio.test.mjs scripts/update-ptax.test.mjs
 
       - name: Fetch official PTAX and update KV
-        run: node scripts/update-ptax.mjs
+        run: |
+          for attempt in 1 2 3; do
+            if node scripts/update-ptax.mjs; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "PTAX update failed on attempt $attempt; retrying in 30 seconds."
+              sleep 30
+            fi
+          done
+          echo "PTAX update failed after three attempts." >&2
+          exit 1

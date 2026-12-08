@@ -117,6 +117,32 @@ test("reports an unavailable official BCB series explicitly", async () => {
   );
 });
 
+test("retries an unexpected 304 with the official date-range endpoint", async () => {
+  const requests = [];
+  const snapshot = await fetchPtaxSnapshot(brazilAfternoon, async (input) => {
+    requests.push(input);
+    const seriesId = Number(/bcdata\.sgs\.(\d+)/.exec(input)[1]);
+    if (seriesId === 10813 && input.includes("/ultimos/")) {
+      return new Response(null, { status: 304 });
+    }
+    return makeSgsResponse("2026-12-03", seriesValues.get(seriesId));
+  });
+
+  const fallback = new URL(requests[1]);
+  assert.equal(fallback.pathname.endsWith("/bcdata.sgs.10813/dados"), true);
+  assert.equal(fallback.searchParams.get("dataInicial"), "03/11/2026");
+  assert.equal(fallback.searchParams.get("dataFinal"), "03/12/2026");
+  assert.equal(snapshot.quotes[0].buy, 5.6059);
+  assert.equal(requests.length, 11);
+});
+
+test("reports the error when the date-range retry also returns 304", async () => {
+  await assert.rejects(
+    fetchPtaxSnapshot(brazilAfternoon, async () => new Response(null, { status: 304 })),
+    /HTTP 304 para a série SGS 10813/,
+  );
+});
+
 test("uses the latest date shared by every official currency series", async () => {
   const snapshot = await fetchPtaxSnapshot(brazilAfternoon, async (input) => {
     const seriesId = Number(/bcdata\.sgs\.(\d+)/.exec(input)[1]);
