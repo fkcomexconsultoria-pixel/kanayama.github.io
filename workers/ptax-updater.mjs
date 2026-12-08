@@ -1,46 +1,32 @@
-import {
-  fetchPtaxSnapshot,
-  isFinalPtaxAvailableByBrazilDate,
-  isFinalPtaxForBrazilDate,
-  PTAX_CACHE_KEY,
-} from "../functions/_shared/ptax.mjs";
+const WORKFLOW_URL =
+  "https://api.github.com/repos/fkcomexconsultoria-pixel/kanayama.github.io/actions/workflows/update-ptax.yml/dispatches";
 
-export async function refreshPtax(env, now = new Date()) {
-  if (!env.PTAX_RATES) {
-    throw new Error("The PTAX_RATES KV namespace binding is required.");
+export async function dispatchPtaxUpdate(env, request = fetch) {
+  if (typeof env.GITHUB_DISPATCH_TOKEN !== "string" || !env.GITHUB_DISPATCH_TOKEN.trim()) {
+    throw new Error("The GITHUB_DISPATCH_TOKEN secret is required.");
   }
 
-  const cachedValue = await env.PTAX_RATES.get(PTAX_CACHE_KEY);
-  if (cachedValue) {
-    try {
-      const cachedSnapshot = JSON.parse(cachedValue);
-      if (isFinalPtaxForBrazilDate(cachedSnapshot, now)) {
-        console.info("Today's closing PTAX is already stored.");
-        return;
-      }
-      if (!isFinalPtaxAvailableByBrazilDate(cachedSnapshot, now)) {
-        console.warn("The saved PTAX snapshot is invalid; checking the Banco Central.");
-      }
-    } catch (error) {
-      console.warn("The saved PTAX snapshot could not be read; checking the Banco Central.", error);
-    }
-  }
+  const response = await request(WORKFLOW_URL, {
+    method: "POST",
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
+      "Content-Type": "application/json",
+      "User-Agent": "kanayama-ptax-updater",
+      "X-GitHub-Api-Version": "2022-11-28",
+    },
+    body: JSON.stringify({ ref: "main" }),
+    signal: AbortSignal.timeout(15000),
+  });
 
-  const snapshot = await fetchPtaxSnapshot(now);
-  if (!isFinalPtaxAvailableByBrazilDate(snapshot, now)) {
-    const dates = snapshot.quotes.map((quote) => `${quote.code}: ${quote.timestamp}`);
-    console.warn(
-      `Today's closing PTAX is not available. Keeping the last saved snapshot. Latest closing bulletins: ${dates.join(", ")}`,
-    );
-    return;
+  if (response.status !== 204) {
+    throw new Error(`GitHub PTAX workflow dispatch failed with HTTP ${response.status}.`);
   }
-
-  await env.PTAX_RATES.put(PTAX_CACHE_KEY, JSON.stringify(snapshot));
-  console.info("Stored today's closing PTAX for all five currencies.");
+  console.info("GitHub accepted the PTAX workflow dispatch.");
 }
 
 export default {
   async scheduled(_controller, env) {
-    await refreshPtax(env);
+    await dispatchPtaxUpdate(env);
   },
 };
