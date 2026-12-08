@@ -7,7 +7,7 @@ binding = "PTAX_RATES"
 id = "9ea53e1f90b74a27b775e888810e17c0"
 
 [triggers]
-crons = ["37 10,13,19,20,21,22,23 * * 1-5", "37 10,13 * * 6"]
+crons = ["37 10,13,19,20,21,22,23 * * MON-FRI", "37 10,13 * * SAT"]
 
 [secrets]
 required = ["GITHUB_DISPATCH_TOKEN"]
