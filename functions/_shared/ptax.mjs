@@ -41,8 +41,8 @@ function parseBcbDate(value) {
 export async function fetchPtaxSnapshot(now = new Date(), fetchImpl = fetch) {
   const seriesByCurrency = [];
   for (const [code, series] of Object.entries(PTAX_SGS_SERIES)) {
-    const buy = await fetchSgsSeries(series.buy, fetchImpl);
-    const sell = await fetchSgsSeries(series.sell, fetchImpl);
+    const buy = await fetchSgsSeries(series.buy, now, fetchImpl);
+    const sell = await fetchSgsSeries(series.sell, now, fetchImpl);
     seriesByCurrency.push([code, { buy, sell }]);
   }
   const seriesByCode = new Map(seriesByCurrency);
@@ -74,14 +74,28 @@ export async function fetchPtaxSnapshot(now = new Date(), fetchImpl = fetch) {
   };
 }
 
-async function fetchSgsSeries(seriesId, fetchImpl) {
+async function fetchSgsSeries(seriesId, now, fetchImpl) {
   const url = `${PTAX_SGS_ENDPOINT}${seriesId}/dados/ultimos/20?formato=json`;
-  const response = await fetchImpl(url, {
+  const options = {
     headers: {
       "User-Agent": "Kanayama PTAX updater (https://www.kanayama.com.br)",
     },
-    signal: AbortSignal.timeout(10_000),
-  });
+  };
+  let response = await fetchImpl(url, { ...options, signal: AbortSignal.timeout(10_000) });
+  if (response.status === 304) {
+    console.warn(`Banco Central retornou HTTP 304 para a série SGS ${seriesId}; consultando por período.`);
+    const today = getBrazilDate(now);
+    const start = new Date(`${today}T00:00:00.000Z`);
+    start.setUTCDate(start.getUTCDate() - 30);
+    const formatDate = (date) => date.split("-").reverse().join("/");
+    const query = new URLSearchParams({
+      formato: "json",
+      dataInicial: formatDate(start.toISOString().slice(0, 10)),
+      dataFinal: formatDate(today),
+    });
+    const fallbackUrl = `${PTAX_SGS_ENDPOINT}${seriesId}/dados?${query}`;
+    response = await fetchImpl(fallbackUrl, { ...options, signal: AbortSignal.timeout(10_000) });
+  }
   if (!response.ok) {
     throw new Error(`Banco Central respondeu HTTP ${response.status} para a série SGS ${seriesId}.`);
   }
