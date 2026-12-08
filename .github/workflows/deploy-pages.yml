@@ -26,7 +26,7 @@ jobs:
           node-version: "22"
 
       - name: Test PTAX date validation
-        run: node --test functions/_shared/ptax.test.mjs functions/api/cambio.test.mjs scripts/update-ptax.test.mjs
+        run: node --test functions/_shared/ptax.test.mjs functions/api/cambio.test.mjs scripts/update-ptax.test.mjs workers/ptax-updater.test.mjs
 
       - name: Deploy Cloudflare Pages
         run: npx --yes wrangler@4 pages deploy public --project-name=kanayamasa --branch=main
